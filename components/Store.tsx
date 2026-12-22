@@ -29,8 +29,8 @@ export default function Store({ products }: { products: Product[] }) {
               <em>Builds.</em>
             </h1>
             <p>
-              Hand-built electronics kits and components for students, makers,
-              and curious minds.
+              Hand-built Arduino kits, electronics projects and components for
+              students and makers in India.
             </p>
             <div className="actions">
               <Link href="/products">

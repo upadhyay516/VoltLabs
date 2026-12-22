@@ -4,7 +4,7 @@
 // so the app shell still loads (with a friendly offline message for
 // anything not cached) if someone opens it with no signal.
 
-const CACHE_NAME = "voltlab-shell-v1";
+const CACHE_NAME = "voltlab-shell-v2";
 const PRECACHE_URLS = ["/", "/products", "/icon.svg"];
 
 self.addEventListener("install", (event) => {

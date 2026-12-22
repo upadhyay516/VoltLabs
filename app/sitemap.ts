@@ -1,44 +1,24 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { absolute, catalogPath, sections } from "@/lib/seo";
 import { supabase } from "@/lib/supabaseClient";
 
+export const revalidate = 3600;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-
-  const { data: products } = await supabase
+  const { data, error } = await supabase
     .from("products")
-    .select("id, created_at")
+    .select("id,image_url")
     .eq("is_published", true);
-
-  const productEntries: MetadataRoute.Sitemap = (products ?? []).map((p) => ({
-    url: `${siteUrl}/products/${p.id}`,
-    lastModified: p.created_at,
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }));
-
+  if (error) throw new Error("Unable to refresh the product sitemap");
   return [
-    {
-      url: siteUrl,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${siteUrl}/products`,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.9,
-    },
-    {
-      url: `${siteUrl}/legal/terms-of-service`,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${siteUrl}/legal/privacy-policy`,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    ...productEntries,
+    ...[
+      "/",
+      ...Object.keys(sections).map(catalogPath),
+      "/legal/terms-of-service",
+      "/legal/privacy-policy",
+    ].map((path) => ({ url: absolute(path) })),
+    ...data.map((p) => ({
+      url: absolute("/products/" + p.id),
+      ...(p.image_url ? { images: [absolute(p.image_url)] } : {}),
+    })),
   ];
 }

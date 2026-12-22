@@ -8,43 +8,22 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import InstallPrompt from "@/components/InstallPrompt";
-import ScrollProgressBar from "@/components/ScrollProgressBar";
+import { origin, homeTitle, homeDescription, shareImage } from "@/lib/seo";
 import { Toaster } from "react-hot-toast";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-const title = "VoltLab Builds — Turn breadboard ideas into real builds";
-const description =
-  "Hand-assembled Arduino and non-Arduino electronics kits for school, college and university students. Gas leakage detectors, fire alarms, water level indicators, and more — built and tested by real people, not a factory line.";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: title,
-    template: "%s | VoltLab Builds",
-  },
-  description,
-  keywords: [
-    "Arduino kits India",
-    "electronics project kits",
-    "student electronics kits",
-    "gas leakage detector kit",
-    "fire detection system kit",
-    "college electronics projects",
-    "VoltLab Builds",
-  ],
+  metadataBase: new URL(origin),
+  title: { default: homeTitle, template: "%s | VoltLab Builds" },
+  description: homeDescription,
+  // Only public landing pages explicitly opt into indexing.
+  robots: { index: false, follow: false },
   manifest: "/manifest.json",
   openGraph: {
-    type: "website",
-    title,
-    description,
-    siteName: "VoltLab Builds",
-    url: siteUrl,
+    title: homeTitle,
+    description: homeDescription,
+    images: [shareImage],
   },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-  },
+  twitter: { card: "summary_large_image", images: [shareImage] },
   icons: {
     icon: "/icon.svg",
     apple: "/icons/apple-touch-icon.png",
@@ -66,7 +45,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-theme="y2k">
+    <html lang="en-IN" data-theme="y2k">
       <body>
         <AuthProvider>
           <ThemeProvider>

@@ -109,7 +109,13 @@ export default function Signal() {
             <circle cx="26" cy="250" r="4" fill="var(--accent)" />
           </g>
         </svg>
-        <img alt="Illustration of an Arduino Uno R3" src="/uno.webp" />
+        <img
+          alt="Illustration of an Arduino Uno R3"
+          src="/uno.webp"
+          fetchPriority="high"
+          width={1254}
+          height={1254}
+        />
       </div>
       <button
         onClick={() => set(!paused)}
