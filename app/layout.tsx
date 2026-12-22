@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./ember.css";
+import "@fontsource-variable/geist-mono";
+import "./studio.css";
+import Motion from "@/components/Motion";
 import { AuthProvider } from "@/lib/auth-context";
 import { CartProvider } from "@/lib/cart-context";
 import { ThemeProvider } from "@/lib/theme-context";
@@ -53,10 +56,11 @@ export default function RootLayout({
               <ServiceWorkerRegister />
               <InstallPrompt />
               <Navbar />
+              <Motion />
               <main className="min-h-screen">{children}</main>
               <Footer />
               <Toaster
-                position="bottom-right"
+                position="top-center"
                 toastOptions={{
                   style: {
                     background: "var(--panel)",

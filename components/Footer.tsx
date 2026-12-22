@@ -5,6 +5,7 @@ export default function Footer() {
       className="border-t mt-20 pb-16"
       style={{ borderColor: "var(--border)" }}
     >
+      <div className="footgrid" aria-hidden />
       <div className="max-w-6xl mx-auto px-4 pt-10 pb-4 flex flex-col md:flex-row justify-between items-center gap-4 font-terminal text-lg text-[var(--text-dim)]">
         <p>© {new Date().getFullYear()} VoltLab Builds.</p>
         <div className="flex flex-wrap justify-center items-center gap-4">

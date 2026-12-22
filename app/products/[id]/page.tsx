@@ -1,3 +1,7 @@
+import Gallery from "@/components/Gallery";
+import ProductCard from "@/components/ProductCard";
+import { guides, contact } from "@/lib/studio";
+import { Price } from "@/components/Motion";
 import { supabase } from "@/lib/supabaseClient";
 import { notFound } from "next/navigation";
 import AddToCartControls from "@/components/AddToCartControls";
@@ -51,6 +55,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProductDetailPage({ params }: Props) {
   const product = await readProduct((await params).id);
   const key = sectionKey(product.category);
+  const guide = guides[product.slug];
+  const { data: more } = await supabase
+    .from("products")
+    .select("*")
+    .eq("is_published", true)
+    .neq("id", product.id)
+    .gt("stock", 0)
+    .limit(12);
+  const related = (more ?? [])
+    .filter((p) => p.id !== product.id)
+    .sort(
+      (a, b) =>
+        Number(b.category === product.category) -
+        Number(a.category === product.category),
+    )
+    .slice(0, 4);
   const path = "/products/" + product.id;
   const url = absolute(path);
   const description = productCopy(product);
@@ -105,52 +125,78 @@ export default async function ProductDetailPage({ params }: Props) {
         ))}
         <span aria-current="page">{product.name}</span>
       </nav>
-      <div className="max-w-5xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-10">
-        <div className="aspect-square bg-[var(--panel)] pixel-grid glass flex items-center justify-center">
-          {product.image_url ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              fetchPriority="high"
-              src={product.image_url}
-              alt={product.name}
-              className="object-contain w-full h-full rounded-2xl bg-white"
-            />
-          ) : (
-            <span className="font-display text-sm text-[var(--accent)] p-8 text-center">
-              {product.name}
-            </span>
-          )}
-        </div>
-
-        <div>
-          <span className="font-data text-xs uppercase text-[var(--accent-2)]">
-            {product.category}
-          </span>
-          <h1 className="font-bubble text-3xl md:text-4xl mt-1 mb-4">
-            {product.name}
-          </h1>
-          <p className="font-data text-sm text-[var(--text-dim)] mb-6">
-            {description}
-          </p>
-
-          <ul className="mb-6 space-y-2 font-terminal text-lg">
-            {product.features?.map((f: string) => (
-              <li key={f} className="flex items-center gap-2">
-                <span className="text-[var(--accent)]">■</span> {f}
-              </li>
-            ))}
-          </ul>
-
-          <p className="font-terminal text-3xl text-[var(--accent-2)] mb-2">
-            ₹{product.price}
-          </p>
-          <div className="mb-6">
-            <StockBadge stock={product.stock} />
+      <div className="wrap detail">
+        <Gallery p={product} />
+        <div className="details">
+          <div className="tag">
+            <i />
+            {product.category === "accessory"
+              ? "Component"
+              : product.category + " kit"}
           </div>
-
-          <AddToCartControls product={product as any} />
+          <h1>{product.name}</h1>
+          <p>{description}</p>
+          <div className="buybox">
+            <div className="price">
+              <Price value={product.price} />
+              <StockBadge stock={product.stock} />
+            </div>
+            <AddToCartControls product={product} />
+          </div>
+          <a
+            className="under"
+            href={contact(
+              "Hi VoltLab! I have a question about " + product.name + " " + url,
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ask about this on WhatsApp ↗
+          </a>
+          <dl>
+            <dt>Category</dt>
+            <dd>{sections[key].name}</dd>
+            {guide && (
+              <>
+                <dt>Skill level</dt>
+                <dd>{guide.level}</dd>
+                <dt>Specifications</dt>
+                <dd>{guide.spec}</dd>
+              </>
+            )}
+          </dl>
+          {guide && (
+            <details open>
+              <summary>How it works</summary>
+              <p>{guide.principle}</p>
+              <p>{guide.wiring}</p>
+            </details>
+          )}
+          <details>
+            <summary>What's included</summary>
+            <p>1 × {product.name}</p>
+            {product.features?.map((f: string) => (
+              <p key={f}>{f}</p>
+            ))}
+            <p>
+              Example circuits may use extra components. Ask us to confirm any
+              accessories before ordering.
+            </p>
+          </details>
         </div>
       </div>
+      {related.length > 0 && (
+        <section className="wrap shelf">
+          <h2>
+            More from the lab<span>.</span>
+          </h2>
+          <div className="cards">
+            {related.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+        </section>
+      )}
     </>
   );
 }

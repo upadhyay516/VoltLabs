@@ -4,7 +4,7 @@
 // so the app shell still loads (with a friendly offline message for
 // anything not cached) if someone opens it with no signal.
 
-const CACHE_NAME = "voltlab-shell-v2";
+const CACHE_NAME = "voltlab-shell-v3";
 const PRECACHE_URLS = ["/", "/products", "/icon.svg"];
 
 self.addEventListener("install", (event) => {
@@ -20,7 +20,7 @@ self.addEventListener("activate", (event) => {
       .keys()
       .then((keys) =>
         Promise.all(
-          keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+          keys.filter((k) => k.startsWith("voltlab-shell-") && k !== CACHE_NAME).map((k) => caches.delete(k))
         )
       )
   );
@@ -36,18 +36,24 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/api/")) return;
 
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const network = fetch(event.request)
-        .then((response) => {
-          if (response.ok) {
-            const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-          }
-          return response;
-        })
-        .catch(() => cached);
-      return cached || network;
-    })
-  );
+  if (event.request.headers.has("range") || event.request.headers.has("RSC")) return;
+  const navigation = event.request.mode === "navigate";
+  if (navigation && (!PRECACHE_URLS.includes(url.pathname) || url.search)) return;
+  if (!navigation && !url.pathname.startsWith("/_next/static/") && url.pathname !== "/icon.svg") return;
+
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(event.request);
+    if (!navigation && cached) return cached;
+    try {
+      const response = await fetch(event.request);
+      if (response.ok && !response.redirected && response.status === 200) {
+        await cache.put(event.request, response.clone()).catch(() => {});
+      }
+      return response;
+    } catch (error) {
+      if (cached) return cached;
+      throw error;
+    }
+  })());
 });

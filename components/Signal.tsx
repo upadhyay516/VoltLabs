@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Explorer from "./Explorer";
 import { Pause, Play } from "lucide-react";
 export default function Signal() {
   const canvas = useRef<HTMLCanvasElement>(null),
@@ -116,6 +117,7 @@ export default function Signal() {
           width={1254}
           height={1254}
         />
+        <Explorer paused={paused} />
       </div>
       <button
         onClick={() => set(!paused)}
