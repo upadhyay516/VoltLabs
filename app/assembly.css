@@ -1,0 +1,307 @@
+body {
+  isolation: isolate;
+}
+.vlcurrent {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--text) 2%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      color-mix(in srgb, var(--text) 2%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 50px 50px;
+}
+.vlmute {
+  position: fixed;
+  bottom: 20px;
+  left: 18px;
+  border-radius: 50%;
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  z-index: 32;
+}
+.hero .signal > button,
+.hero .signal.still > button {
+  display: none;
+}
+.storylink,
+.vlbench nav,
+.vlbench nav button,
+.vlbench nav a,
+.vldesc a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.storylink {
+  width: fit-content;
+  margin: -44px auto 22px;
+  position: relative;
+  font:
+    11px "Geist Mono Variable",
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+}
+.storylink svg,
+.vlbench nav b,
+.vldesc em,
+.vldesc a,
+.vlbench nav a:hover,
+.storylink:hover {
+  color: var(--accent);
+  font-style: normal;
+}
+.vlstory {
+  height: 450svh;
+  position: relative;
+  scroll-margin-top: -80px;
+}
+.vlstory article {
+  position: sticky;
+  top: 0;
+  display: grid;
+  align-items: center;
+  height: 100svh;
+  padding: 82px 0 28px;
+  overflow: clip;
+}
+.vlstory.staticStory,
+.staticStory article {
+  height: auto;
+  position: relative;
+}
+.vlbench {
+  display: grid;
+  grid-template-columns: 38% 62%;
+  align-items: center;
+  row-gap: 2vh;
+}
+.vlbench nav {
+  grid-column: 1/-1;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: 600;
+}
+.vlbench nav a {
+  margin-left: auto;
+  color: var(--text-dim);
+}
+.vlbench nav button {
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  padding: 10px 17px;
+  background: var(--bg);
+}
+.vlbench nav button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+.vlbench nav button[aria-pressed="true"] b {
+  color: inherit;
+}
+.vlbench nav b,
+.vlmeter {
+  font:
+    12px "Geist Mono Variable",
+    monospace;
+}
+.vldesc h2 {
+  font-size: clamp(54px, min(7.2vw, 11vh), 110px);
+  font-weight: 650;
+  line-height: 0.94;
+  letter-spacing: -0.075em;
+  margin: 24px 0;
+}
+.vldesc p {
+  font-size: clamp(16px, 1.35vw, 20px);
+  line-height: 1.6;
+  max-width: 360px;
+  color: var(--text-dim);
+}
+.vldesc a {
+  font-weight: 650;
+  width: fit-content;
+  margin-top: 24px;
+}
+.vlview {
+  position: relative;
+  background: radial-gradient(
+    ellipse closest-side,
+    color-mix(in srgb, var(--accent) 10%, transparent),
+    transparent
+  );
+  display: grid;
+  justify-items: center;
+}
+.vlview canvas {
+  display: block;
+  width: min(100%, 79svh);
+  aspect-ratio: 5/4;
+}
+.vlmeter {
+  display: grid;
+  gap: 10px;
+  width: 62%;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.vlmeter i {
+  background: var(--border);
+  height: 2px;
+}
+.vlmeter i:before {
+  display: block;
+  content: "";
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(var(--progress));
+  height: 2px;
+  box-shadow: 0 0 9px var(--accent);
+}
+.vlsign {
+  padding: 48px 0 24px;
+  overflow: clip;
+  color: var(--accent);
+}
+.vlsign svg {
+  display: block;
+  width: 90px;
+  margin: auto;
+  overflow: visible;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vlmute {
+    display: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+@media (max-width: 760px) {
+  .vlstory {
+    height: 390svh;
+  }
+  .vlstory article {
+    padding: 76px 0 20px;
+  }
+  .vlbench {
+    grid-template-columns: 100%;
+    gap: 2svh;
+  }
+  .vlbench nav {
+    padding-bottom: 10px;
+    gap: 5px;
+  }
+  .vlbench nav button {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+  .vlbench nav b,
+  .vldesc .tag {
+    display: none;
+  }
+  .vlbench nav a {
+    font-size: 0;
+    gap: 0;
+    padding: 8px;
+  }
+  .vldesc h2 {
+    font-size: min(10.4vw, 6.6svh);
+    margin: 0 0 10px;
+  }
+  .vldesc p {
+    font-size: 14px;
+    line-height: 1.4;
+    min-height: 4.2em;
+    max-width: none;
+  }
+  .vldesc a {
+    margin-top: 9px;
+    font-size: 14px;
+  }
+  .vlview canvas {
+    width: min(100%, 53svh);
+  }
+  .vlmeter {
+    font-size: 10px;
+    width: 72%;
+  }
+  .vlmute {
+    bottom: 12px;
+    left: 10px;
+    width: 34px;
+    height: 34px;
+  }
+  .storylink {
+    margin: -32px auto 15px;
+    font-size: 10px;
+  }
+}
+@media (max-height: 600px) {
+  .vlstory article {
+    padding: 64px 0 6px;
+  }
+  .vldesc p,
+  .vldesc .tag {
+    display: none;
+  }
+  .vlbench nav {
+    padding-bottom: 4px;
+  }
+  .vldesc h2 {
+    font-size: clamp(26px, 6vw, 46px);
+    margin: 0;
+  }
+  .vlview canvas {
+    width: min(100%, 57svh);
+  }
+  .vlbench {
+    grid-template-columns: 38% 62%;
+  }
+  .vldesc a {
+    font-size: 13px;
+  }
+}
+@media (max-width: 760px) and (min-height: 601px) {
+  .vldesc {
+    background: radial-gradient(
+      ellipse at 35% 50%,
+      color-mix(in srgb, var(--bg) 90%, transparent),
+      transparent 87%
+    );
+  }
+  .vlview canvas {
+    width: min(108%, 54svh);
+    max-width: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vlstory:not(.staticStory) .vldesc {
+    animation: vlenter 0.35s ease-out;
+  }
+  @keyframes vlenter {
+    from {
+      opacity: 0.35;
+      transform: translateY(10px);
+    }
+  }
+}

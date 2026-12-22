@@ -1,18 +1,12 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Explorer from "./Explorer";
+import { useStill, changeMotion } from "./Current";
 import { Pause, Play } from "lucide-react";
 export default function Signal() {
   const canvas = useRef<HTMLCanvasElement>(null),
     clock = useRef(0);
-  const [paused, set] = useState(false);
-  useEffect(() => {
-    const mq = matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => set(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
+  const paused = useStill();
   useEffect(() => {
     const el = canvas.current!,
       ctx = el.getContext("2d")!,
@@ -120,7 +114,7 @@ export default function Signal() {
         <Explorer paused={paused} />
       </div>
       <button
-        onClick={() => set(!paused)}
+        onClick={changeMotion}
         aria-label={paused ? "Play animation" : "Pause animation"}
       >
         {paused ? <Play size={15} /> : <Pause size={15} />}

@@ -3,6 +3,8 @@ import "./globals.css";
 import "./ember.css";
 import "@fontsource-variable/geist-mono";
 import "./studio.css";
+import "./assembly.css";
+import Current from "@/components/Current";
 import Motion from "@/components/Motion";
 import { AuthProvider } from "@/lib/auth-context";
 import { CartProvider } from "@/lib/cart-context";
@@ -57,6 +59,7 @@ export default function RootLayout({
               <InstallPrompt />
               <Navbar />
               <Motion />
+              <Current />
               <main className="min-h-screen">{children}</main>
               <Footer />
               <Toaster
