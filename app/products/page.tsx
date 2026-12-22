@@ -61,9 +61,8 @@ export default async function ProductsPage({
 
   return (
     <div className="relative max-w-6xl mx-auto px-4 py-12 overflow-hidden">
-      <FloatingGeometries count={2} className="opacity-60" />
       <h1 className="relative font-display text-lg text-[var(--accent)] mb-2">
-        &gt; PRODUCT_CATALOG
+        Shop builds.
       </h1>
       <p className="relative font-terminal text-xl text-[var(--text-dim)] mb-8">
         Every kit is hand-built and tested before it ships.

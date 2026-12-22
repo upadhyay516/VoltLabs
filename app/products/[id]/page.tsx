@@ -65,7 +65,7 @@ export default async function ProductDetailPage({
           <img
             src={product.image_url}
             alt={product.name}
-            className="object-cover w-full h-full"
+            className="object-contain w-full h-full rounded-2xl bg-white"
           />
         ) : (
           <span className="font-display text-sm text-[var(--accent)] p-8 text-center">
