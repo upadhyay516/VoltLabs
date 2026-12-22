@@ -8,7 +8,7 @@ Use Node 22 and npm ci. Copy .env.local.example to .env.local and use your exist
 
 ## Release
 
-Use a branch of the original repository and review the diff before merging. Keep the existing Vercel environment settings, Supabase policies and authentication callback URLs. No database migration is required. Check login, stock, cart, test-mode payment and order tracking in staging before switching traffic. Review the inherited Next.js 14.2.5 dependency and Supabase Edge Runtime warning before release.
+Use a branch of the original repository and review the diff before merging. Keep the existing Vercel environment settings, Supabase policies and authentication callback URLs. No database migration is required. Check login, stock, cart, test-mode payment and order tracking in staging before switching traffic. This release uses Next.js 15.5.31 with React 19. Check the Supabase Edge Runtime warning when updating the auth helpers.
 
 ## Design
 

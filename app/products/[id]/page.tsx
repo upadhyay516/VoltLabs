@@ -9,12 +9,12 @@ export const revalidate = 0;
 export async function generateMetadata({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { data: product } = await supabase
     .from("products")
     .select("name, description, price, image_url")
-    .eq("id", params.id)
+    .eq("id", (await params).id)
     .single();
 
   if (!product) {
@@ -34,7 +34,7 @@ export async function generateMetadata({
       description,
       images: product.image_url
         ? [{ url: product.image_url, width: 800, height: 800, alt: product.name }]
-        : [`/products/${params.id}/opengraph-image`],
+        : [`/products/${(await params).id}/opengraph-image`],
     },
     twitter: {
       card: "summary_large_image",
@@ -47,12 +47,12 @@ export async function generateMetadata({
 export default async function ProductDetailPage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
   const { data: product } = await supabase
     .from("products")
     .select("*")
-    .eq("id", params.id)
+    .eq("id", (await params).id)
     .single();
 
   if (!product) return notFound();

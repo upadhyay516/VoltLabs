@@ -22,9 +22,9 @@ const SORT_OPTIONS = [
 export default async function ProductsPage({
   searchParams,
 }: {
-  searchParams: { category?: string; q?: string; sort?: string };
+  searchParams: Promise<{ category?: string; q?: string; sort?: string }>;
 }) {
-  const { category = "", q = "", sort = "newest" } = searchParams;
+  const { category = "", q = "", sort = "newest" } = await searchParams;
 
   let query = supabase.from("products").select("*").eq("is_published", true);
 
