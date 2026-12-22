@@ -22,24 +22,42 @@ export function useStill() {
 export function changeMotion() {
   const story = document.querySelector<HTMLElement>(".vlstory");
   const bounds = story?.getBoundingClientRect();
-  const pinned = bounds && bounds.top <= 0 && bounds.bottom >= innerHeight - 1;
+  const pin = story?.querySelector("article");
+  const pinned =
+    bounds && bounds.top <= 1 && bounds.bottom > innerHeight * 0.45;
+  const selected = story?.querySelector<HTMLButtonElement>(
+    "button[aria-pressed=true]",
+  );
+  const quiet = story?.classList.contains("staticStory");
+  if (pinned && story && pin && bounds && !quiet) {
+    story.dataset.resume = String(
+      Math.max(0, -bounds.top) / Math.max(1, bounds.height - pin.offsetHeight),
+    );
+    story.dataset.scene = selected?.textContent || "";
+  }
   const d = document.documentElement.dataset;
   d.quiet = d.quiet === "yes" ? "no" : "yes";
   try {
     localStorage.setItem("vlquiet", d.quiet);
   } catch {}
   window.dispatchEvent(new Event("vlpause"));
-  if (pinned && story)
+  if (pinned && story && pin)
     requestAnimationFrame(() => {
-      if (d.quiet === "yes")
-        window.scrollTo({
-          top: story.getBoundingClientRect().top + scrollY,
-          behavior: "instant",
-        });
-      else
-        story
-          .querySelector<HTMLButtonElement>("button[aria-pressed=true]")
-          ?.click();
+      const top = story.getBoundingClientRect().top + scrollY;
+      const offset =
+        story.dataset.scene === selected?.textContent
+          ? Number(story.dataset.resume)
+          : (Array.from(story.querySelectorAll("button")).indexOf(selected!) +
+              0.86) /
+            3;
+      window.scrollTo({
+        top:
+          top +
+          (d.quiet === "yes"
+            ? 0
+            : offset * (story.offsetHeight - pin.offsetHeight)),
+        behavior: "instant",
+      });
     });
 }
 export default function Current() {
