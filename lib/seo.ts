@@ -9,7 +9,7 @@ export const shareImage = absolute("/voltlab-ember-social.jpg");
 export const homeTitle =
   "VoltLab Builds | Arduino & Electronics Project Kits India";
 export const homeDescription =
-  "Shop hand-assembled Arduino and non-Arduino project kits, sensors and boards for school and college projects. Built and tested in Noida, India.";
+  "Shop hand-assembled Arduino project kits, sensors and boards for school and college projects. Built and tested in Noida, India.";
 
 export function pageMeta(
   path: string,
@@ -66,22 +66,22 @@ export const sections = {
   all: {
     name: "Electronics project kits & components",
     description:
-      "Compare Arduino kits, ready-to-use circuits, sensors and boards for student projects. Check current prices and stock at VoltLab Builds.",
+      "Compare Arduino projects, sensors and development boards for student projects. Check current prices and stock at VoltLab Builds.",
   },
   arduino: {
     name: "Arduino project kits",
     description:
-      "Explore hand-built Arduino projects for college and school, from ultrasonic parking sensors to line-following robots and RFID door locks.",
+      "Explore hand-built Arduino kits for school and college projects. Learn how code, sensors and motors work together.",
   },
   "non-arduino": {
     name: "Non-Arduino project kits",
     description:
-      "Explore electronics without programming. Try a clap switch, rain alarm or water level indicator to see how sensors and circuits work.",
+      "Explore electronic circuits that work without an Arduino board. Learn how components respond to changes in their surroundings.",
   },
   accessory: {
     name: "Development boards, sensors & accessories",
     description:
-      "Find Arduino Uno and ESP32 boards, breadboards, ultrasonic sensors and LCD modules for your next electronics project.",
+      "Find boards, sensors and prototyping accessories for your next electronics project.",
   },
 };
 export function sectionKey(key: string) {

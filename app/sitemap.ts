@@ -6,13 +6,15 @@ export const revalidate = 3600;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { data, error } = await supabase
     .from("products")
-    .select("id,image_url")
+    .select("id,image_url,category")
     .eq("is_published", true);
   if (error) throw new Error("Unable to refresh the product sitemap");
   return [
     ...[
       "/",
-      ...Object.keys(sections).map(catalogPath),
+      ...Object.keys(sections)
+        .filter((key) => key === "all" || data.some((p) => p.category === key))
+        .map(catalogPath),
       "/legal/terms-of-service",
       "/legal/privacy-policy",
     ].map((path) => ({ url: absolute(path) })),

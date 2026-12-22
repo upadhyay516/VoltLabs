@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { supabase } from "@/lib/supabaseClient";
 import ProductCard from "@/components/ProductCard";
 import RevealOnScroll from "@/components/RevealOnScroll";
@@ -20,15 +21,27 @@ type Props = {
 export async function generateMetadata({
   searchParams,
 }: Props): Promise<Metadata> {
-  const { category = "", q = "" } = await searchParams;
+  const { category = "", q = "", sort = "newest" } = await searchParams;
   const key = sectionKey(category),
     section = sections[key];
+  const products = q ? null : await listProducts(category, q, sort);
+  const examples =
+    category && products?.length
+      ? " Browse " +
+        products
+          .slice(0, 2)
+          .map((p) => p.name)
+          .join(" and ") +
+        "."
+      : "";
   return pageMeta(
     catalogPath(key),
     section.name,
-    section.description,
+    examples
+      ? section.description.split(".")[0] + "." + examples
+      : section.description,
     null,
-    Boolean(q || (category && key === "all")),
+    Boolean(q || (category && (key === "all" || !products?.length))),
   );
 }
 
@@ -48,32 +61,7 @@ export default async function ProductsPage({
 
   const key = sectionKey(category),
     section = sections[key];
-  let query = supabase.from("products").select("*").eq("is_published", true);
-
-  if (category) {
-    query = query.eq("category", category);
-  }
-  if (q) {
-    // Search both name and description, case-insensitive
-    query = query.or(`name.ilike.%${q}%,description.ilike.%${q}%`);
-  }
-
-  switch (sort) {
-    case "price-asc":
-      query = query.order("price", { ascending: true });
-      break;
-    case "price-desc":
-      query = query.order("price", { ascending: false });
-      break;
-    case "name-asc":
-      query = query.order("name", { ascending: true });
-      break;
-    default:
-      query = query.order("created_at", { ascending: false });
-  }
-
-  const { data: products, error } = await query;
-  if (error && !q && !category) throw new Error("Catalog unavailable");
+  const products = await listProducts(category, q, sort);
 
   const categories = [
     { value: "", label: "All" },
@@ -203,3 +191,37 @@ export default async function ProductsPage({
     </div>
   );
 }
+
+const listProducts = cache(
+  async (category: string, q: string, sort: string) => {
+    let query = supabase.from("products").select("*").eq("is_published", true);
+
+    if (category) {
+      query = query.eq("category", category);
+    }
+    if (q) {
+      // Search both name and description, case-insensitive
+      query = query.or(`name.ilike.%${q}%,description.ilike.%${q}%`);
+    }
+
+    switch (sort) {
+      case "price-asc":
+        query = query.order("price", { ascending: true });
+        break;
+      case "price-desc":
+        query = query.order("price", { ascending: false });
+        break;
+      case "name-asc":
+        query = query.order("name", { ascending: true });
+        break;
+      default:
+        query = query.order("created_at", { ascending: false });
+    }
+
+    const { data: products, error } = await query;
+    if (error && !q && (!category || sectionKey(category) !== "all"))
+      throw new Error("Catalog unavailable");
+
+    return products;
+  },
+);
