@@ -681,3 +681,4 @@ html .hero .instrument img {
   background: var(--text-dim);
   border-radius: 10px;
 }
+.signal button {right:auto;left:3%;bottom:3%}
