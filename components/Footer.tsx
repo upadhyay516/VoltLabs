@@ -42,7 +42,7 @@ export default function Footer() {
         <p>
           Made with ⚔️ by{" "}
           <a
-            href="https://github.com/upadhyay516/Voltlab-Builds"
+            href="https://github.com/upadhyay516/VoltLabs"
             target="_blank"
             rel="noopener noreferrer"
             className="text-[var(--accent)] hover:opacity-80"

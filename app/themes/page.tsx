@@ -11,7 +11,7 @@ export default function ThemeGalleryPage() {
     <div className="max-w-6xl mx-auto px-4 py-12">
       <div className="flex items-center justify-between mb-2 flex-wrap gap-3">
         <h1 className="font-display text-lg text-[var(--accent-2)]">
-          🎨 THEME_GALLERY
+          Choose your theme
         </h1>
         <Link href="/account" className="font-terminal text-lg text-[var(--text-dim)] hover:text-[var(--accent)]">
           ← Back to Account

@@ -4,7 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default async function Image({ params }: { params: { id: string } }) {
+export default async function Image({ params }: { params: Promise<{ id: string }> }) {
   const supabase = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
@@ -12,7 +12,7 @@ export default async function Image({ params }: { params: { id: string } }) {
   const { data: product } = await supabase
     .from("products")
     .select("name, price, category")
-    .eq("id", params.id)
+    .eq("id", (await params).id)
     .single();
 
   const name = product?.name ?? "VoltLab Builds";

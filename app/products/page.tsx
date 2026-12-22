@@ -22,9 +22,9 @@ const SORT_OPTIONS = [
 export default async function ProductsPage({
   searchParams,
 }: {
-  searchParams: { category?: string; q?: string; sort?: string };
+  searchParams: Promise<{ category?: string; q?: string; sort?: string }>;
 }) {
-  const { category = "", q = "", sort = "newest" } = searchParams;
+  const { category = "", q = "", sort = "newest" } = await searchParams;
 
   let query = supabase.from("products").select("*").eq("is_published", true);
 
@@ -61,9 +61,8 @@ export default async function ProductsPage({
 
   return (
     <div className="relative max-w-6xl mx-auto px-4 py-12 overflow-hidden">
-      <FloatingGeometries count={2} className="opacity-60" />
       <h1 className="relative font-display text-lg text-[var(--accent)] mb-2">
-        &gt; PRODUCT_CATALOG
+        Shop builds.
       </h1>
       <p className="relative font-terminal text-xl text-[var(--text-dim)] mb-8">
         Every kit is hand-built and tested before it ships.

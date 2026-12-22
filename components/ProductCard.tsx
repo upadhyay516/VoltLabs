@@ -21,15 +21,15 @@ export default function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart();
 
   return (
-    <GlassCard className="flex flex-col group hover:shadow-neon transition-shadow">
+    <article className="part">
       <Link href={`/products/${product.id}`}>
-        <div className="aspect-square w-full bg-[var(--panel)] pixel-grid flex items-center justify-center mb-3 overflow-hidden">
+        <div className="partpic w-full flex items-center justify-center mb-3 overflow-hidden">
           {product.image_url ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={product.image_url}
               alt={product.name}
-              className="object-cover w-full h-full"
+              className="object-contain w-full h-full"
             />
           ) : (
             <span className="font-display text-xs text-[var(--accent)] p-4 text-center">
@@ -42,7 +42,7 @@ export default function ProductCard({ product }: { product: Product }) {
         </h3>
       </Link>
       <ul className="text-sm text-[var(--text-dim)] font-data my-2 space-y-1">
-        {product.features.slice(0, 3).map((f) => (
+        {(product.features ?? []).slice(0, 3).map((f) => (
           <li key={f}>· {f}</li>
         ))}
       </ul>
@@ -67,6 +67,6 @@ export default function ProductCard({ product }: { product: Product }) {
           {product.stock > 0 ? "Add to cart" : "Sold out"}
         </button>
       </div>
-    </GlassCard>
+    </article>
   );
 }

@@ -52,11 +52,11 @@ export const THEMES: ThemeDef[] = [
   // ---- Retro & Neon ----
   {
     value: "y2k",
-    label: "Y2K Neon",
-    shortLabel: "Y2K",
+    label: "Ember",
+    shortLabel: "Ember",
     category: "Retro & Neon",
-    description: "The original — cyan/magenta chrome, pixel-perfect nostalgia.",
-    colors: { bg: "#0a0a12", panel: "#12121f", accent: "#00f0ff", accent2: "#ff2ee6" },
+    description: "Burnt orange on carbon black.",
+    colors: { bg: "#090909", panel: "#141414", accent: "#ff641e", accent2: "#ff9157" },
   },
   {
     value: "midnight",
@@ -216,7 +216,7 @@ export const THEMES: ThemeDef[] = [
     shortLabel: "PPR",
     category: "Light & Minimal",
     description: "Light neutral with a violet accent — clean and quiet.",
-    colors: { bg: "#f4f1ea", panel: "#ffffff", accent: "#12121f", accent2: "#7c3aed" },
+    colors: { bg: "#f4f1ea", panel: "#ffffff", accent: "#141414", accent2: "#7c3aed" },
   },
   {
     value: "blossom",

@@ -26,7 +26,7 @@ export default function CartPage() {
     return (
       <div className="max-w-2xl mx-auto px-4 py-24 text-center">
         <p className="font-display text-xs text-[var(--accent)] mb-4">
-          &gt; CART_EMPTY
+          Your cart
         </p>
         <h1 className="font-terminal text-3xl mb-6">Nothing here yet</h1>
         <Link href="/products" className="btn-pixel">

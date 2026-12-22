@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./ember.css";
 import { AuthProvider } from "@/lib/auth-context";
 import { CartProvider } from "@/lib/cart-context";
 import { ThemeProvider } from "@/lib/theme-context";
@@ -56,7 +57,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  themeColor: "#0a0a12",
+  themeColor: "#090909",
 };
 
 export default function RootLayout({
@@ -70,8 +71,6 @@ export default function RootLayout({
         <AuthProvider>
           <ThemeProvider>
             <CartProvider>
-              <div className="crt-overlay" />
-              <ScrollProgressBar />
               <ServiceWorkerRegister />
               <InstallPrompt />
               <Navbar />
