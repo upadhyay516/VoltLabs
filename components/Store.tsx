@@ -14,6 +14,7 @@ import {
 import ProductCard, { Product } from "./ProductCard";
 import { Bench, initial } from "./Bench";
 import Signal from "./Signal";
+import Assembly, { Signature } from "./Assembly";
 export default function Store({ products }: { products: Product[] }) {
   return (
     <>
@@ -44,6 +45,9 @@ export default function Store({ products }: { products: Product[] }) {
           </div>
         </div>
       </section>
+      <a href="#assembly" className="storylink">
+        <ArrowDown size={15} /> Scroll to assemble
+      </a>
       <div className="rail">
         <div className="wrap">
           {[
@@ -63,7 +67,8 @@ export default function Store({ products }: { products: Product[] }) {
           ))}
         </div>
       </div>
-      <section className="wrap shelf">
+      <Assembly />
+      <section className="wrap shelf" id="builds">
         <div className="row">
           <h2>
             Latest builds<span>.</span>
@@ -140,6 +145,7 @@ export default function Store({ products }: { products: Product[] }) {
           ))}
         </div>
       </section>
+      <Signature />
       <section className="wrap brief">
         <h2>
           Have your own idea<span>?</span>
