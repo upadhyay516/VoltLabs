@@ -1,10 +1,15 @@
+import WhatsApp from "./WhatsApp";
 export default function Footer() {
   return (
-    <footer className="border-t mt-20" style={{ borderColor: "var(--border)" }}>
+    <footer
+      className="border-t mt-20 pb-16"
+      style={{ borderColor: "var(--border)" }}
+    >
       <div className="max-w-6xl mx-auto px-4 pt-10 pb-4 flex flex-col md:flex-row justify-between items-center gap-4 font-terminal text-lg text-[var(--text-dim)]">
         <p>© {new Date().getFullYear()} VoltLab Builds.</p>
-        <div className="flex items-center gap-4">
-          <span className="text-[var(--accent)]">DM us to order · Noida, IN</span>
+        <div className="flex flex-wrap justify-center items-center gap-4">
+          <span>Noida, IN</span>
+          <WhatsApp />
           <a
             href="https://www.instagram.com/voltlab.builds/"
             target="_blank"
@@ -32,10 +37,16 @@ export default function Footer() {
       </div>
       <div className="max-w-6xl mx-auto px-4 pb-6 flex flex-wrap items-center justify-between gap-x-5 gap-y-2 font-data text-xs text-[var(--text-dim)]">
         <div className="flex flex-wrap gap-x-5 gap-y-2">
-          <a href="/legal/terms-of-service" className="hover:text-[var(--accent)]">
+          <a
+            href="/legal/terms-of-service"
+            className="hover:text-[var(--accent)]"
+          >
             Terms of Service
           </a>
-          <a href="/legal/privacy-policy" className="hover:text-[var(--accent)]">
+          <a
+            href="/legal/privacy-policy"
+            className="hover:text-[var(--accent)]"
+          >
             Privacy Policy
           </a>
         </div>
