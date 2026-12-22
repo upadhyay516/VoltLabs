@@ -23,10 +23,10 @@ export function machine(
     rubber = "#090c12";
   c.save();
   c.translate(
-    450 + (index === 2 ? step(0.91, 1) * 120 : 0),
-    390 + Math.sin(t) * 5,
+    450 + (index === 2 ? step(0.84, 1) * 46 : 0),
+    380 + Math.sin(t) * 5 + (index === 2 ? step(0.84, 1) * 61 : 0),
   );
-  const scale = (0.78 + 0.17 * p) * (index === 2 ? 0.94 : 1);
+  const scale = (0.78 + 0.32 * p) * (index === 2 ? 0.97 : 1);
   c.scale(scale, scale);
   function poly(points: number[][], fill: string) {
     c.beginPath();
@@ -365,7 +365,7 @@ export function machine(
     disk(0, 0, r, rubber);
     disk(0, 0, 72, orange);
     disk(0, 0, 60, "#ff9c24");
-    c.rotate(8 * p);
+    c.rotate(4 * step(0, 0.64) + step(0.84, 1));
     for (let j = 0; j < 6; j++) {
       c.rotate(Math.PI / 3);
       disk(42, 0, 13, black);

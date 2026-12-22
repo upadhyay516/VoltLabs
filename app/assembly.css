@@ -281,3 +281,27 @@ body {
     font-size: 13px;
   }
 }
+@media (max-width: 760px) and (min-height: 601px) {
+  .vldesc {
+    background: radial-gradient(
+      ellipse at 35% 50%,
+      color-mix(in srgb, var(--bg) 90%, transparent),
+      transparent 87%
+    );
+  }
+  .vlview canvas {
+    width: min(108%, 54svh);
+    max-width: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vlstory:not(.staticStory) .vldesc {
+    animation: vlenter 0.35s ease-out;
+  }
+  @keyframes vlenter {
+    from {
+      opacity: 0.35;
+      transform: translateY(10px);
+    }
+  }
+}

@@ -127,14 +127,17 @@ export default function Current() {
             (s < 0 ? h * 0.09 : 0);
         const a = x + s * (w * (0.065 + 0.042 * ((i * 7) % 5))),
           b = y + (j % 2 ? 1 : -1) * Math.min(w * 0.09, 96);
-        const end = active ? cx : a + s * (Math.abs(y - b) + 0.11 * w);
+        const linked = active && (w >= 760 || b > cy - active.height * 0.38);
+        const end = linked
+          ? cx - s * (i % 6) * 11
+          : a + s * (Math.abs(y - b) + 0.11 * w);
         const pts = [
           [x, y],
           [a, y],
           [a + s * Math.abs(y - b), b],
           [end, b],
         ];
-        if (active) pts.push([cx, cy]);
+        if (linked) pts.push([end, cy], [cx, cy]);
         const near = Math.hypot(px - a, py - y) < 175;
         c.globalAlpha = near ? 0.34 : 0.13;
         c.beginPath();
@@ -154,7 +157,7 @@ export default function Current() {
           Y = pts[k][1] * (1 - f) + pts[k + 1][1] * f;
         c.globalAlpha = 0.1;
         dot(X, Y, 7);
-        c.globalAlpha = near || active ? 0.92 : 0.54;
+        c.globalAlpha = near || linked ? 0.92 : 0.54;
         dot(X, Y, 2.1);
       }
       c.globalAlpha = 0.16;
