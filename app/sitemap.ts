@@ -12,6 +12,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...[
       "/",
+      "/playground",
+      "/builder",
       ...Object.keys(sections)
         .filter((key) => key === "all" || data.some((p) => p.category === key))
         .map(catalogPath),

@@ -12,6 +12,7 @@ import {
   MousePointer2,
 } from "lucide-react";
 import ProductCard, { Product } from "./ProductCard";
+import { Bench, initial } from "./Bench";
 import Signal from "./Signal";
 export default function Store({ products }: { products: Product[] }) {
   return (
@@ -36,9 +37,9 @@ export default function Store({ products }: { products: Product[] }) {
               <Link href="/products">
                 Shop builds <ArrowUpRight size={20} />
               </Link>
-              <a href="#process">
-                How it works <ArrowDown size={17} />
-              </a>
+              <Link href="/playground">
+                Try the lab <ArrowRight size={17} />
+              </Link>
             </div>
           </div>
         </div>
@@ -77,11 +78,43 @@ export default function Store({ products }: { products: Product[] }) {
           ))}
         </div>
       </section>
+      <section className="wrap labfeature">
+        <div>
+          <div className="tag">
+            <i /> Live playground
+          </div>
+          <h2>
+            See the circuit
+            <br />
+            in action<span>.</span>
+          </h2>
+          <p>
+            Change a resistor, trace an echo or watch a robot follow a track.
+            Try six experiments in your browser.
+          </p>
+          <div className="actions">
+            <Link href="/playground">
+              Open playground <ArrowUpRight size={18} />
+            </Link>
+          </div>
+        </div>
+        <Link
+          className="previewtrack"
+          href="/playground?mode=Robot"
+          aria-label="Try line following"
+        >
+          <Bench e={{ ...initial, mode: "Robot" }} />
+          <span>04 / LINE FOLLOWER ↗</span>
+        </Link>
+      </section>
       <section className="wrap shelf" id="process">
         <h2>
           How it works<span>.</span>
         </h2>
         <div className="steps">
+          <div className="trace" aria-hidden />
+        </div>
+        <div className="steps real">
           {[
             [
               MousePointer2,
@@ -106,6 +139,14 @@ export default function Store({ products }: { products: Product[] }) {
             </article>
           ))}
         </div>
+      </section>
+      <section className="wrap brief">
+        <h2>
+          Have your own idea<span>?</span>
+        </h2>
+        <Link href="/builder">
+          Plan a custom build <ArrowUpRight />
+        </Link>
       </section>
     </>
   );

@@ -33,8 +33,9 @@ export default function Navbar() {
           className={"links " + (open ? "opened" : "")}
           onClick={() => set(false)}
         >
-          <Link href="/">Home</Link>
           <Link href="/products">Shop builds</Link>
+          <Link href="/playground">Playground</Link>
+          <Link href="/builder">Custom build</Link>
           <Link href="/#process">How it works</Link>
           {user && <Link href="/orders">Orders</Link>}
           {profile?.role === "staff" && <Link href="/staff">Staff</Link>}
