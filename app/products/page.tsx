@@ -1,16 +1,36 @@
 import { supabase } from "@/lib/supabaseClient";
 import ProductCard from "@/components/ProductCard";
 import RevealOnScroll from "@/components/RevealOnScroll";
-import FloatingGeometries from "@/components/FloatingGeometries";
+import StructuredData from "@/components/StructuredData";
+import {
+  absolute,
+  sections,
+  sectionKey,
+  catalogPath,
+  pageMeta,
+  breadcrumbs,
+} from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const revalidate = 0;
 
-export const metadata: Metadata = {
-  title: "Shop All Kits",
-  description:
-    "Browse hand-assembled Arduino and non-Arduino electronics kits — gas leakage detectors, fire alarms, water level indicators, and more.",
+type Props = {
+  searchParams: Promise<{ category?: string; q?: string; sort?: string }>;
 };
+export async function generateMetadata({
+  searchParams,
+}: Props): Promise<Metadata> {
+  const { category = "", q = "" } = await searchParams;
+  const key = sectionKey(category),
+    section = sections[key];
+  return pageMeta(
+    catalogPath(key),
+    section.name,
+    section.description,
+    null,
+    Boolean(q || (category && key === "all")),
+  );
+}
 
 const SORT_OPTIONS = [
   { value: "newest", label: "Newest" },
@@ -26,6 +46,8 @@ export default async function ProductsPage({
 }) {
   const { category = "", q = "", sort = "newest" } = await searchParams;
 
+  const key = sectionKey(category),
+    section = sections[key];
   let query = supabase.from("products").select("*").eq("is_published", true);
 
   if (category) {
@@ -50,7 +72,8 @@ export default async function ProductsPage({
       query = query.order("created_at", { ascending: false });
   }
 
-  const { data: products } = await query;
+  const { data: products, error } = await query;
+  if (error && !q && !category) throw new Error("Catalog unavailable");
 
   const categories = [
     { value: "", label: "All" },
@@ -61,19 +84,50 @@ export default async function ProductsPage({
 
   return (
     <div className="relative max-w-6xl mx-auto px-4 py-12 overflow-hidden">
+      {!q && products?.length ? (
+        <StructuredData
+          items={[
+            {
+              "@type": "CollectionPage",
+              url: absolute(catalogPath(key)),
+              name: section.name,
+              mainEntity: {
+                "@type": "ItemList",
+                itemListElement: products.map((p, i) => ({
+                  "@type": "ListItem",
+                  position: i + 1,
+                  url: absolute("/products/" + p.id),
+                  name: p.name,
+                })),
+              },
+            },
+            breadcrumbs([
+              { name: "Home", path: "/" },
+              { name: "Shop builds", path: "/products" },
+              ...(key === "all"
+                ? []
+                : [{ name: section.name, path: catalogPath(key) }]),
+            ]),
+          ]}
+        />
+      ) : null}
       <h1 className="relative font-display text-lg text-[var(--accent)] mb-2">
-        Shop builds.
+        {q ? "Search results" : section.name}
       </h1>
       <p className="relative font-terminal text-xl text-[var(--text-dim)] mb-8">
-        Every kit is hand-built and tested before it ships.
+        {section.description}
       </p>
 
       {/* Plain GET form — no JS needed, works even if hydration is slow */}
-      <form className="relative flex flex-col sm:flex-row gap-3 mb-6" action="/products">
+      <form
+        className="relative flex flex-col sm:flex-row gap-3 mb-6"
+        action="/products"
+      >
         {category && <input type="hidden" name="category" value={category} />}
         <input
           type="text"
           name="q"
+          aria-label="Search kits and components"
           defaultValue={q}
           placeholder="Search kits (e.g. gas, rain, thermometer)..."
           className="flex-1 bg-transparent border px-4 py-2 font-data outline-none focus:border-[var(--accent)]"
@@ -81,12 +135,17 @@ export default async function ProductsPage({
         />
         <select
           name="sort"
+          aria-label="Sort products"
           defaultValue={sort}
           className="bg-transparent border px-4 py-2 font-data"
           style={{ borderColor: "var(--border)" }}
         >
           {SORT_OPTIONS.map((s) => (
-            <option key={s.value} value={s.value} style={{ color: "#111827", background: "#ffffff" }}>
+            <option
+              key={s.value}
+              value={s.value}
+              style={{ color: "#111827", background: "#ffffff" }}
+            >
               {s.label}
             </option>
           ))}
@@ -103,7 +162,9 @@ export default async function ProductsPage({
             if (c.value) params.set("category", c.value);
             if (q) params.set("q", q);
             if (sort !== "newest") params.set("sort", sort);
-            const href = params.toString() ? `/products?${params}` : "/products";
+            const href = params.toString()
+              ? `/products?${params}`
+              : "/products";
             return (
               <a
                 key={c.value}
@@ -121,7 +182,8 @@ export default async function ProductsPage({
         </div>
         {q && (
           <p className="font-data text-xs text-[var(--text-dim)]">
-            {products?.length ?? 0} result{products?.length === 1 ? "" : "s"} for "{q}"
+            {products?.length ?? 0} result{products?.length === 1 ? "" : "s"}{" "}
+            for "{q}"
           </p>
         )}
       </div>

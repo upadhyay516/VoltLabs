@@ -27,6 +27,8 @@ export default function ProductCard({ product }: { product: Product }) {
           {product.image_url ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
+              loading="lazy"
+              decoding="async"
               src={product.image_url}
               alt={product.name}
               className="object-contain w-full h-full"
